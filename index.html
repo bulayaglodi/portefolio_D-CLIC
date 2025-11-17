@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portefolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ptf.js">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo">
+                <img src="nevnev.jpg" alt="logo">
+                <h4>Bulaya</h4>
+            </div>
+            <nav>
+                <a href="#hero">Accueil</a>
+                <a href="#about">A propos</a>
+                <a href="#projet">Projets</a>
+                <a href="#projet">Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+        
+        <div class="hero" id="hero">
+                <p>
+                        <span class="line">SOYEZ LE BIENVENU</span>
+                        <span class="line">SUR MA PAGE</span>
+                        <span class="line">DE PORTFOLIO</span>
+                </p>
+        </div>
+
+    </header>
+
+        <section class="about" id="about">
+            <div class="about-container">
+                <h2>À propos de moi</h2>
+                <p>
+                    Je m'appelle <strong>Glodi Bulaya Bonyoma</strong>. 
+                    Je suis titulaire d'une <strong>licence en sciences agronomiques</strong>, 
+                    ce qui m’a permis de comprendre les enjeux liés au développement durable, 
+                    à l’innovation et aux besoins des communautés.
+                </p>
+
+                <p>
+                    Actuellement, je suis <strong>débutant en développement web</strong> au sein 
+                    du programme <strong>D-CLIC de l’OIF</strong>. 
+                    Je développe progressivement mes compétences en HTML, CSS et JavaScript, 
+                    avec l’objectif de créer des solutions numériques utiles pour ma communauté 
+                    et de bâtir une carrière solide dans la technologie.
+                </p>
+            </div>
+        </section>
+
+    <main>
+        <section id="projet">
+                <div >
+                    <h1>PROJET</h1>
+                  
+                    </div>
+                    <div class="cards-container">
+                    <div class="card" id="card1">
+                        <h2>Refugee Opportinities</h2>
+                            <p>Opportunités pour les réfugiés</p>
+                            <button class="card-btn">Voir</button>
+                    </div>
+         
+                </div>
+        </section>
+        <section>
+                <h1>SKILLS</h1>
+                <p>Voici Mes Capacite</p>
+
+                <div class="skills-section">
+                <h2>Mes Compétences Web (Débutant)</h2>
+
+                <div class="skill">
+                    <span class="skill-name">HTML</span>
+                    <div class="skill-bar">
+                    <div class="skill-level html"></div>
+                    </div>
+                    <span class="skill-percent">50%</span>
+                </div>
+
+                <div class="skill">
+                    <span class="skill-name">CSS</span>
+                    <div class="skill-bar">
+                    <div class="skill-level css"></div>
+                    </div>
+                    <span class="skill-percent">45%</span>
+                </div>
+
+                <div class="skill">
+                    <span class="skill-name">JavaScript</span>
+                    <div class="skill-bar">
+                    <div class="skill-level js"></div>
+                    </div>
+                    <span class="skill-percent">35%</span>
+                </div>
+            </div>
+
+        </section>
+  
+    </main>
+
+    <div class="contact" id="contact">
+                <div class="contact-container">
+                    <h2>Contactez-moi</h2>
+                    <p>Vous pouvez m'envoyer un message directement via ce formulaire :</p>
+
+                    <form id="contactForm">
+                        <label for="name">Nom :</label>
+                        <input type="text" id="name" name="name" placeholder="Votre nom" required>
+
+                        <label for="email">Email :</label>
+                        <input type="email" id="email" name="email" placeholder="Votre email" required>
+
+                        <label for="message">Message :</label>
+                        <textarea id="message" name="message" placeholder="Votre message" rows="5" required></textarea>
+
+                        <button type="submit">Envoyer</button>
+                    </form>
+
+                    <p id="successMessage" class="success-message"></p>
+                </div>
+    </div>
+    
+    <footer>
+        &copy; 2025 Glodi Bulaya Bonyoma. Tous droits réservés.
+    </footer>
+
+
+<script>
+
+const cards = document.querySelectorAll('.card');
+const buttons = document.querySelectorAll('.card-btn');
+const form = document.getElementById('contactForm');
+const successMessage = document.getElementById('successMessage');
+
+
+cards.forEach(card => {
+      card.addEventListener('click', () => {
+        window.location.href = 'projet.html';
+      });
+    });
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        window.location.href = 'projet.html';
+      });
+    });
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault(); // empêche l’envoi réel
+    successMessage.textContent = "Merci ! Votre message a été envoyé avec succès.";
+    form.reset(); // vide le formulaire
+});
+</script>
+
+</body>
+</html>
